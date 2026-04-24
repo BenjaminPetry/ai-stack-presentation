@@ -1,0 +1,118 @@
+// ── Agenda Slide ────────────────────────────────────────────────────────────
+// Uses ImageContentLayout (half image / half content).
+// Items appear one-by-one via step animations.
+
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-agenda__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+}
+
+.si-agenda__item {
+  margin-bottom: var(--nl-space-sm);
+  display: flex;
+  align-items: baseline;
+  gap: var(--nl-space-md);
+
+  // Base hidden state — each item slides up and fades in at its own step.
+  opacity: 0;
+  transform: translateY(8px);
+  transition: none;
+
+  &:nth-child(1) {
+    @include from-step(1) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(2) {
+    @include from-step(2) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(3) {
+    @include from-step(3) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(4) {
+    @include from-step(4) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(5) {
+    @include from-step(5) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(6) {
+    @include from-step(6) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+  &:nth-child(7) {
+    @include from-step(7) {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms ease,
+        transform 280ms ease;
+    }
+  }
+}
+
+.si-agenda__number {
+  font-size: var(--nl-font-size-h3);
+  font-weight: var(--nl-font-weight-bold);
+  color: var(--nl-purple-dark);
+  flex-shrink: 0;
+  width: 2.2ch;
+  line-height: var(--nl-line-height-tight);
+}
+
+.si-agenda__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.si-agenda__title {
+  font-size: var(--nl-font-size-h3);
+  font-weight: var(--nl-font-weight-bold);
+  color: var(--ai-color-foreground);
+  line-height: var(--nl-line-height-tight);
+}
+
+.si-agenda__subtitle {
+  font-size: var(--nl-font-size-body);
+  color: var(--ai-color-muted);
+}

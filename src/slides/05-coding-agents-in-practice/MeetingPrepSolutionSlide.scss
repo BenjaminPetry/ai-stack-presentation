@@ -1,0 +1,40 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-meeting-prep-solution {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25cqw; // 16px
+  width: 100%;
+
+  &__decision {
+    font-size: 1.5625cqw; // 20px
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+    @include slide-up(1);
+  }
+
+  &__accent {
+    color: var(--nl-purple);
+    font-weight: 700;
+  }
+
+  &__description {
+    font-size: 1.25cqw; // 16px
+    font-weight: 400;
+    color: var(--ai-color-muted);
+  }
+
+  &__problem {
+    @include slide-up(3);
+  }
+
+  &__prompt {
+    padding: 1.5625cqw 1.875cqw; // 20px 24px
+    font-size: 1.40625cqw; // 18px
+    line-height: 1.55;
+    font-style: italic;
+    box-sizing: border-box;
+    @include scale-in(2);
+  }
+}

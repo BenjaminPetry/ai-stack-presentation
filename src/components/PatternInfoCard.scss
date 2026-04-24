@@ -1,0 +1,20 @@
+.pattern-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625cqw; // 8px
+  padding: 0.9375cqw 1.25cqw; // 12px 16px
+  width: 100%;
+  box-sizing: border-box;
+
+  &__heading {
+    font-size: 1.09375cqw; // 14px
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.078125cqw; // 1px
+  }
+
+  &__body {
+    font-size: 1.40625cqw; // 18px
+    line-height: 1.45;
+  }
+}

@@ -1,0 +1,88 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-genai-subset__stack {
+  display: grid;
+  gap: var(--nl-space-md);
+  justify-items: start;
+  padding-bottom: var(--nl-space-sm);
+}
+
+.si-genai-subset__card {
+  width: min(100%, 52rem);
+  gap: 0.4em;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  opacity: 0;
+  transform: translateY(10px);
+
+  h2 {
+    margin: 0;
+    font-size: calc(var(--nl-font-size-h4) * 1.2);
+    line-height: var(--nl-line-height-tight);
+    font-weight: var(--nl-font-weight-bold);
+    color: var(--nl-purple-dark);
+  }
+
+  p {
+    margin: 0;
+    font-size: calc(var(--nl-font-size-body) * 0.98);
+    line-height: var(--nl-line-height-snug);
+    max-width: 52rem;
+  }
+
+  strong {
+    font-weight: var(--nl-font-weight-bold);
+  }
+}
+
+.si-genai-subset__card-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nl-space-sm);
+}
+
+.si-genai-subset__card-index {
+  font-size: calc(var(--nl-font-size-small) * 1.08);
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: var(--nl-letter-spacing-wide);
+  color: var(--nl-purple-dark);
+}
+
+.si-genai-subset__card--1 {
+  @include from-step(1) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 260ms ease,
+      transform 260ms ease;
+  }
+}
+
+.si-genai-subset__card--2 {
+  @include from-step(2) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 260ms ease,
+      transform 260ms ease;
+  }
+}
+
+.si-genai-subset__card--3 {
+  @include from-step(3) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 260ms ease,
+      transform 260ms ease;
+  }
+}
+
+.si-genai-subset__card--4 {
+  @include from-step(4) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 260ms ease,
+      transform 260ms ease;
+  }
+}

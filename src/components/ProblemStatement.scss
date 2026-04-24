@@ -1,0 +1,43 @@
+// Shared badge used alongside headingAction in Rules, Skills, Commands, Sub-agents slides
+.context-concept-badge {
+  padding: 0.3125cqw 0.9375cqw; // 4px 12px
+  font-size: 1.09375cqw; // 14px
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.problem-statement {
+  position: relative;
+  overflow: visible;
+  display: block;
+  padding: 1.25cqw 1.875cqw 1.25cqw 1.875cqw; // 16px 24px
+  width: 100%;
+  box-sizing: border-box;
+
+  &__mark {
+    font-size: 5.625cqw; // ~72px — oversized for dramatic effect
+    line-height: 1;
+    color: var(--nl-purple);
+    opacity: 0.45;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  &__mark--open {
+    position: absolute;
+    top: -1.875cqw; // displaced above the box
+    left: 0.9375cqw;
+  }
+
+  &__mark--close {
+    display: inline-block;
+    vertical-align: -2.5cqw; // drops below the text baseline
+    margin-left: 0.25cqw;
+  }
+
+  &__text {
+    font-size: 1.5625cqw; // 20px
+    font-style: italic;
+    line-height: 1.5;
+  }
+}

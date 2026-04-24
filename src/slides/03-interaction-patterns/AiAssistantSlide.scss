@@ -1,0 +1,66 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// ── Two-column layout ──────────────────────────────────────────────────────────
+
+.si-ai-assistant {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 3.125cqw; // 40px
+  height: 100%;
+}
+
+// ── System Prompt template box ─────────────────────────────────────────────────
+
+.si-ai-assistant__box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.09375cqw; // 14px between sections
+  padding: 1.5625cqw 1.875cqw; // 20px 24px
+  width: 37.5cqw; // ~480px
+  flex-shrink: 0;
+}
+
+.si-ai-assistant__box-header {
+  font-size: 1.40625cqw; // 18px
+  font-weight: 600;
+  text-decoration: underline;
+  margin-bottom: 0.3125cqw;
+}
+
+.si-ai-assistant__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15625cqw; // 2px
+}
+
+.si-ai-assistant__section-label {
+  font-size: 1.09375cqw; // 14px
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.046875cqw;
+}
+
+.si-ai-assistant__section-text {
+  font-size: 1.25cqw; // 16px
+}
+
+// ── Live demo panel ────────────────────────────────────────────────────────────
+
+.si-ai-assistant__demo {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+// ── Step animations ─────────────────────────────────────────────────────────────
+
+.si-ai-assistant__step--1 { @include fade-in(1); }
+.si-ai-assistant__step--2 { @include fade-in(2); }
+.si-ai-assistant__step--3 { @include fade-in(3); }
+.si-ai-assistant__step--4 { @include fade-in(4); }
+.si-ai-assistant__step--5 { @include fade-in(5); }
+.si-ai-assistant__step--6 { @include fade-in(6); }
+.si-ai-assistant__step--7 { @include fade-in(7); }
+.si-ai-assistant__step--8 { @include fade-in(8); }

@@ -1,0 +1,86 @@
+.llm-app-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  height: 100%;
+  width: 100%;
+}
+
+.llm-app-diagram__app-label {
+  font-size: 1.5625cqw;
+  font-weight: var(--nl-font-weight-bold);
+  text-align: center;
+  color: rgba(0, 0, 0, 0.65);
+  letter-spacing: 0.02em;
+}
+
+.llm-app-diagram__row {
+  display: flex;
+  gap: 0.625cqw;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1;
+  max-height: 50%;
+
+  .llm-app-diagram__ui-slot,
+  .llm-app-diagram__tools-slot {
+    width: 15%;
+    aspect-ratio: 1/1;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+
+    > .template-netlight-brand-box {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .llm-app-diagram__ui-slot   { margin-right: -7.5%; }
+  .llm-app-diagram__tools-slot { margin-left:  -7.5%; }
+
+  .llm-app-diagram__llm-node.template-netlight-brand-box {
+    width: 50%;
+    height: 100%;
+  }
+}
+
+.llm-app-diagram .template-netlight-labeled-node__label {
+  font-size: 1.5625cqw;
+  white-space: nowrap;
+}
+
+.llm-app-diagram__chat {
+  width: 30%;
+  margin-top: -5%;
+  padding: 0.9375cqw;
+  z-index: 1;
+}
+
+.llm-app-diagram__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25cqw 0.9375cqw;
+  gap: 0.625cqw;
+  min-height: 7.8125cqw;
+}
+
+.llm-app-diagram__panel--ui,
+.llm-app-diagram__panel--tools {
+  flex: 1;
+}
+
+.llm-app-diagram__llm-column {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+.llm-app-diagram__panel--llm {
+  width: 100%;
+}

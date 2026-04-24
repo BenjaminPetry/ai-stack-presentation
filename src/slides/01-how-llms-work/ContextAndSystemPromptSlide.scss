@@ -1,0 +1,66 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// ── Outer layout ──────────────────────────────────────────────────────────────
+//
+// Context window box on the left, live demo panel on the right.
+
+.si-context-system {
+  display: flex;
+  align-items: stretch;
+  gap: 2.5cqw;
+  width: 100%;
+  // Give the row an explicit height so flex children can fill it and the
+  // demo panel never bleeds into the footer.
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// ── Context window box ────────────────────────────────────────────────────────
+
+.si-context-system__window {
+  flex: 1.4 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78125cqw;
+  padding: 1.25cqw 1.5625cqw;
+}
+
+.si-context-system__window-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125cqw 0.625cqw;
+  background: rgba(108, 92, 255, 0.12);
+  font-size: 0.859375cqw;
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+// ── System prompt ─────────────────────────────────────────────────────────────
+//
+// Hidden initially, slides up and fades in at step 1.
+
+.si-context-system__system-prompt {
+  @include slide-up(1);
+}
+
+// ── Chat display ──────────────────────────────────────────────────────────────
+
+.si-context-system__chat {
+  align-content: start;
+}
+
+// ── Live demo panel ───────────────────────────────────────────────────────────
+//
+// Hidden initially, slides up and fades in at step 2.
+
+.si-context-system__demo {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  @include slide-up(2);
+}

@@ -1,0 +1,113 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+// ── Initial hidden state ────────────────────────────────────────────────────
+// Scoped to this slide's data-intent to avoid globally hiding matching elements
+// on other activity slides (AudienceSetupSlide, WeatherSkillChallengeSlide).
+
+.ai-slide-frame__surface[data-intent="SI-meeting-prep-challenge"] {
+  .demo-activity-layout__task ol li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+
+  .demo-activity-layout__prompt {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+
+  .demo-activity-layout__reference {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: none;
+  }
+
+  .demo-activity-layout__reference p {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+}
+
+// ── Step reveals ────────────────────────────────────────────────────────────
+// Steps 1–4: goal list items appear one by one
+
+.demo-activity-layout__task ol li:nth-child(1) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 1) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__task ol li:nth-child(2) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 2) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__task ol li:nth-child(3) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 3) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__task ol li:nth-child(4) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 4) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Step 5: prompt block
+
+.demo-activity-layout__prompt {
+  @include from-step-scoped("SI-meeting-prep-challenge", 5) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Step 6: reference panel slides in — heading visible immediately, items hidden
+
+.demo-activity-layout__reference {
+  @include from-step-scoped("SI-meeting-prep-challenge", 6) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Steps 7–9: Rule, Skill, Command appear one by one
+// p:nth-child(2/3/4) because the h2 panel heading is nth-child(1)
+
+.demo-activity-layout__reference p:nth-child(2) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 7) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__reference p:nth-child(3) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 8) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__reference p:nth-child(4) {
+  @include from-step-scoped("SI-meeting-prep-challenge", 9) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}

@@ -1,0 +1,165 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+
+.si-chat-creation__layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  min-width: 0;
+  gap: 2cqw;
+}
+
+// ── Overlay grids ─────────────────────────────────────────────────────────────
+
+.si-chat-creation__chat-stack,
+.si-chat-creation__table-stack {
+  display: grid;
+  min-width: 0;
+}
+
+.si-chat-creation__chat-stack {
+  flex: 0 0 auto;
+  width: 17cqw;
+}
+
+.si-chat-creation__table-stack {
+  flex: 0 0 auto;
+  width: 21cqw;
+}
+
+.si-chat-creation__chat,
+.si-chat-creation__table {
+  grid-area: 1 / 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.si-chat-creation__chat {
+  align-content: center;
+  align-self: center;
+}
+
+// ── LLM node ─────────────────────────────────────────────────────────────────
+
+.si-chat-creation__model {
+  flex: 0 0 auto;
+  align-self: center;
+  @include scale-in(1);
+}
+
+// ── Chat state animations ─────────────────────────────────────────────────────
+//
+// Token additions are separate clicks from table swaps.
+// Each chat state is visible for two steps (its own + the following table-swap).
+//
+// Step 0–2:  state-0 (user only)
+// Step 3–4:  state-1 ("I …")
+// Step 5–6:  state-2 ("I am …")
+// Step 7–8:  state-3 ("I am fine")
+// Step 9–10: state-4 ("I am fine." draft)
+// Step 11+:  state-5 ("I am fine." complete)
+
+.si-chat-creation__chat--state-0 {
+  @include fade-out(3);
+}
+
+.si-chat-creation__chat--state-1 {
+  @include fade-in(3);
+
+  @include step-range(5, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__chat--state-2 {
+  @include fade-in(5);
+
+  @include step-range(7, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__chat--state-3 {
+  @include fade-in(7);
+
+  @include step-range(9, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__chat--state-4 {
+  @include fade-in(9);
+
+  @include step-range(11, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__chat--state-5 {
+  @include fade-in(11);
+}
+
+// ── Table state animations ────────────────────────────────────────────────────
+//
+// Table swaps are separate clicks from token additions.
+// Each table is visible for two steps (its own + the following token-add).
+//
+// Step 2–3:   state-1 ("I")
+// Step 4–5:   state-2 ("am")
+// Step 6–7:   state-3 ("good / fine", "fine" sampled)
+// Step 8–9:   state-4 (".")
+// Step 10:    state-5 ("<|end|>")
+// Step 11+:   all tables hidden (table section disappears with message completion)
+
+.si-chat-creation__table--state-1 {
+  @include fade-in(2);
+
+  @include step-range(4, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__table--state-2 {
+  @include fade-in(4);
+
+  @include step-range(6, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__table--state-3 {
+  @include fade-in(6);
+
+  @include step-range(8, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.si-chat-creation__table--state-4 {
+  @include fade-in(8);
+
+  @include step-range(10, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+// State 5 appears at step 10 and fades out at step 11 together with the
+// message completion animation — no separate click needed.
+.si-chat-creation__table--state-5 {
+  @include fade-in(10);
+
+  @include step-range(11, 20) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

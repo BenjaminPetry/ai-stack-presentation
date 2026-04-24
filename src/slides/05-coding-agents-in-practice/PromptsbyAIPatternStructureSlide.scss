@@ -1,0 +1,27 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-prompts-by-ai-structure {
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625cqw; // 8px
+    width: 100%;
+  }
+
+  &__step {
+    padding: 0.9375cqw 1.25cqw; // 12px 16px
+    font-size: 1.40625cqw; // 18px
+    line-height: 1.45;
+    width: 100%;
+    box-sizing: border-box;
+
+    &--1 { @include fade-in(1); }
+    &--2 { @include fade-in(2); }
+
+    &--3 {
+      @include fade-in(3);
+      font-family: monospace;
+      letter-spacing: 0.03125cqw;
+    }
+  }
+}

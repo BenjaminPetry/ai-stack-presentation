@@ -1,0 +1,29 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-prompts-by-ai {
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375cqw; // 12px
+    width: 100%;
+  }
+
+  &__card {
+    width: 100%;
+  }
+
+  &__card--1 {
+    @include fade-in(1);
+  }
+  &__card--2 {
+    @include fade-in(2);
+  }
+  &__card--3 {
+    @include fade-in(3);
+  }
+
+  &__accent {
+    color: var(--nl-purple);
+    font-weight: 700;
+  }
+}

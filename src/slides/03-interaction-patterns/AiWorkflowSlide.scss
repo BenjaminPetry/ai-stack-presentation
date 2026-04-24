@@ -1,0 +1,139 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// ── Layout ─────────────────────────────────────────────────────────────────────
+
+// Centering wrapper — fills content area and centers the diagram
+.si-ai-workflow__outer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.si-ai-workflow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+// Left stem: Trigger + arrow + Classify
+.si-ai-workflow__stem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0;
+}
+
+// Branch connector wrapper div — stretches to fill the full branches height
+// The SVG inside it fills 100% of this div via inline styles
+.si-ai-workflow__branch-connector {
+  width: 3.125cqw; // 40px
+  align-self: stretch;
+  flex-shrink: 0;
+  color: var(--ai-color-foreground);
+}
+
+// Right side: stacked branch rows
+.si-ai-workflow__branches {
+  display: flex;
+  flex-direction: column;
+  gap: 4.6875cqw; // 60px — enough vertical space between the two rows
+}
+
+// Each branch row: label + arrow + nodes
+.si-ai-workflow__branch-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+// ── Horizontal arrow ──────────────────────────────────────────────────────────
+
+.si-ai-workflow__arrow {
+  flex-shrink: 0;
+  width: 2.5cqw; // 32px
+  height: 0.125cqw; // 1.6px — the line
+  background-color: var(--ai-color-foreground);
+  position: relative;
+  align-self: center;
+
+  // Arrowhead: right-pointing triangle using border trick
+  &::after {
+    content: "";
+    position: absolute;
+    right: -0.46875cqw; // 6px
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 0.375cqw solid transparent; // 4.8px
+    border-bottom: 0.375cqw solid transparent;
+    border-left: 0.46875cqw solid var(--ai-color-foreground); // 6px
+  }
+}
+
+// ── Branch labels ─────────────────────────────────────────────────────────────
+
+.si-ai-workflow__branch-label {
+  font-size: 1.5625cqw; // 20px
+  font-weight: 700;
+  color: var(--nl-purple);
+  flex-shrink: 0;
+  min-width: 12.71875cqw; // 150px — equal width so both rows' nodes align
+  text-align: center;
+  margin-right: 0.9375cqw; // 12px gap before arrow
+  white-space: nowrap;
+  padding-left: 0.9cqw; // 24px
+}
+
+// ── Step-based animations ──────────────────────────────────────────────────────
+
+.si-ai-workflow__node--step-1 {
+  @include fade-in(1);
+}
+
+.si-ai-workflow__node--step-2,
+.si-ai-workflow__arrow--step-2 {
+  @include fade-in(2);
+}
+
+.si-ai-workflow__branch-label--step-3,
+.si-ai-workflow__branch-connector {
+  @include fade-in(3);
+}
+
+.si-ai-workflow__node--step-4,
+.si-ai-workflow__arrow--step-4 {
+  @include fade-in(4);
+}
+
+.si-ai-workflow__node--step-5,
+.si-ai-workflow__arrow--step-5 {
+  @include fade-in(5);
+}
+
+.si-ai-workflow__node--step-6,
+.si-ai-workflow__arrow--step-6 {
+  @include fade-in(6);
+}
+
+.si-ai-workflow__branch-label--step-7 {
+  @include fade-in(7);
+}
+
+.si-ai-workflow__node--step-8,
+.si-ai-workflow__arrow--step-8 {
+  @include fade-in(8);
+}
+
+.si-ai-workflow__node--step-9,
+.si-ai-workflow__arrow--step-9 {
+  @include fade-in(9);
+}
+
+.si-ai-workflow__node--step-10,
+.si-ai-workflow__arrow--step-10 {
+  @include fade-in(10);
+}

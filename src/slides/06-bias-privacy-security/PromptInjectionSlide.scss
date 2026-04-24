@@ -1,0 +1,18 @@
+.si-prompt-injection__image-box {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5cqw;
+  max-height: 70cqh;
+  overflow: hidden;
+}
+
+.si-prompt-injection__image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}

@@ -1,0 +1,118 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// ── Outer centering wrapper ────────────────────────────────────────────────────
+
+.si-lifecycle__outer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+// ── Diagram container ──────────────────────────────────────────────────────────
+
+.si-lifecycle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--ai-color-foreground);
+}
+
+// ── Upper section: feedback arc only ──────────────────────────────────────────
+
+.si-lifecycle__upper {
+  display: flex;
+  flex-direction: row;
+  height: 3.75cqw; // 48px — compact arc height (no icon above it)
+}
+
+// Spacer matching Task node + arrow: 9.375cqw + 2.5cqw = 11.875cqw
+.si-lifecycle__spacer {
+  width: 6.2cqw;
+  flex-shrink: 0;
+}
+
+// Feedback arc: ∩ shape (border-left + border-top + border-right)
+//
+// Positioning math (from left of node row):
+//   Plan center   = Task(9.375) + arrow(2.5) + half-Plan(4.6875) = 16.5625cqw
+//   Arrow between Observe & Goal center
+//               = …+ Plan(9.375) + arrow(2.5) + Act(9.375) + arrow(2.5) + Observe(9.375) + half-arrow(1.25)
+//               = 46.25cqw
+//   Arc width   = 46.25 − 16.5625 = 29.6875cqw
+//   margin-left = Plan-center − spacer-width = 16.5625 − 11.875 = 4.6875cqw
+.si-lifecycle__arc {
+  width: 16.4cqw;
+  height: 100%;
+  margin-left: 4.6875cqw;
+  flex-shrink: 0;
+  position: relative;
+  border-top: 0.125cqw solid currentColor;
+  border-left: 0.125cqw solid currentColor;
+  border-right: 0.125cqw solid currentColor;
+
+  // Downward arrowhead at the bottom of the left leg (pointing into Plan)
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: -0.46875cqw;
+    left: -0.375cqw;
+    border-left: 0.375cqw solid transparent;
+    border-right: 0.375cqw solid transparent;
+    border-top: 0.46875cqw solid currentColor;
+  }
+}
+
+// ── Node row ────────────────────────────────────────────────────────────────────
+
+.si-lifecycle__nodes {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  margin-top: -2.5cqw;
+}
+
+// ── Arrows between nodes ────────────────────────────────────────────────────────
+
+.si-lifecycle__arrow {
+  flex-shrink: 0;
+  width: 2.5cqw;
+  height: 0.125cqw;
+  background-color: currentColor;
+  position: relative;
+  align-self: center;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -0.46875cqw;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 0.375cqw solid transparent;
+    border-bottom: 0.375cqw solid transparent;
+    border-left: 0.46875cqw solid currentColor;
+  }
+}
+
+// ── Step animations ─────────────────────────────────────────────────────────────
+
+.si-lifecycle__step--1 {
+  @include fade-in(1);
+}
+.si-lifecycle__step--2 {
+  @include fade-in(2);
+}
+.si-lifecycle__step--3 {
+  @include fade-in(3);
+}
+.si-lifecycle__step--4 {
+  @include fade-in(4);
+}
+.si-lifecycle__step--5 {
+  @include fade-in(5);
+}
+.si-lifecycle__step--6 {
+  @include fade-in(6);
+}

@@ -1,0 +1,41 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-next-token {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75cqw;
+  align-items: start;
+  padding-top: 1.25cqw;
+}
+
+.si-next-token__prompt {
+  display: flex;
+  align-items: center;
+  min-height: 5.625cqw;
+}
+
+p.si-next-token__text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 5.625cqw;
+  padding: 0;
+  font-size: var(--nl-font-size-h2);
+  font-weight: var(--nl-font-weight-bold);
+  color: var(--nl-purple);
+}
+
+.si-next-token__card {
+  width: min(100%, 31.25cqw);
+  opacity: 0;
+  transform: translateY(1.25cqw);
+  transition: none;
+
+  @include from-step(1) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 240ms ease,
+      transform 240ms ease;
+  }
+}

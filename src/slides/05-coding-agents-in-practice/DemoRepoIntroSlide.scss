@@ -1,0 +1,30 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-demo-repo-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375cqw; // 12px
+  width: 100%;
+
+  &__folder-list,
+  &__commands {
+    margin: 0;
+    padding-left: 1.875cqw; // 24px
+    font-size: 1.25cqw; // 16px
+    font-family: var(--ai-font-mono, monospace);
+
+    li {
+      margin-bottom: 0.46875cqw; // 6px
+      padding-left: 0.3125cqw; // 4px
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // "Already Built" card — hidden until step 1
+  &__already-built {
+    @include scale-in-scoped("SI-demo-repo-intro", 1);
+  }
+}

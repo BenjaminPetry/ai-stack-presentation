@@ -1,0 +1,28 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-what-is-context {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+
+  &__nodes {
+    display: flex;
+    gap: 2.5cqw; // 32px
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.si-what-is-context__node {
+  aspect-ratio: 1;
+  width: 14cqw; // ~179px — large square
+}
+
+// One box reveals per click
+.si-what-is-context__node--1 { @include scale-in(1); }
+.si-what-is-context__node--2 { @include scale-in(2); }
+.si-what-is-context__node--3 { @include scale-in(3); }
+.si-what-is-context__node--4 { @include scale-in(4); }
+.si-what-is-context__node--5 { @include scale-in(5); }

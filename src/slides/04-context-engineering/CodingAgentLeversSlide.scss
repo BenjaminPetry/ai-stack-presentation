@@ -1,0 +1,27 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-coding-agent-levers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+
+  &__nodes {
+    display: flex;
+    gap: 2.5cqw;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.si-coding-agent-levers__node {
+  aspect-ratio: 1;
+  width: 14cqw;
+}
+
+// One box reveals per click
+.si-coding-agent-levers__node--1 { @include scale-in(1); }
+.si-coding-agent-levers__node--2 { @include scale-in(2); }
+.si-coding-agent-levers__node--3 { @include scale-in(3); }
+.si-coding-agent-levers__node--4 { @include scale-in(4); }

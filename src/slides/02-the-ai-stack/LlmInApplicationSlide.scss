@@ -1,0 +1,60 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-llm-in-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.si-llm-in-app__diagram {
+  width: 46cqw;
+}
+
+// ── Step animations ───────────────────────────────────────────────────────────
+//
+// The opacity: 0 initial state is nested inside .si-llm-in-app so it cannot
+// leak to other slides that reuse the same llm-app-diagram class names.
+//
+// Step 0: LLM box only (visible by default)
+// Step 1: Application label
+// Step 2: User Interface slot
+// Step 3: Tools slot
+// Step 4: Chat
+
+.si-llm-in-app .llm-app-diagram__app-label,
+.si-llm-in-app .llm-app-diagram__ui-slot,
+.si-llm-in-app .llm-app-diagram__tools-slot,
+.si-llm-in-app .llm-app-diagram__chat {
+  opacity: 0;
+  transition: none;
+}
+
+.si-llm-in-app .llm-app-diagram__app-label {
+  @include from-step-scoped("SI-llm-in-application", 1) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}
+
+.si-llm-in-app .llm-app-diagram__ui-slot {
+  @include from-step-scoped("SI-llm-in-application", 2) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}
+
+.si-llm-in-app .llm-app-diagram__tools-slot {
+  @include from-step-scoped("SI-llm-in-application", 3) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}
+
+.si-llm-in-app .llm-app-diagram__chat {
+  @include from-step-scoped("SI-llm-in-application", 4) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}

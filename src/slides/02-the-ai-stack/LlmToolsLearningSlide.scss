@@ -1,0 +1,102 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-tools-learning__canvas {
+  display: grid;
+  gap: 1.875cqw;
+  min-height: 31.25cqw;
+  padding: 1.875cqw 2.1875cqw;
+}
+
+.si-tools-learning__top {
+  display: flex;
+  gap: 4.375cqw;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.si-tools-learning__label {
+  display: grid;
+  gap: 0.3125cqw;
+  flex: 1 1 0;
+}
+
+.si-tools-learning__label h2,
+.si-tools-learning__label p {
+  margin: 0;
+}
+
+.si-tools-learning__label h2 {
+  font-size: 1.875cqw;
+  font-weight: var(--nl-font-weight-bold);
+}
+
+.si-tools-learning__label p {
+  font-size: 1.09375cqw;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.si-tools-learning__stage {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5cqw;
+  align-items: center;
+  min-height: 20.3125cqw;
+}
+
+.si-tools-learning__network-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.si-tools-learning__network {
+  width: 100%;
+  max-width: 33.59375cqw;
+  overflow: visible;
+}
+
+// Connections — visible from the start, no animation
+.si-tools-learning__connection {
+  stroke: rgba(49, 46, 111, 0.16);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+// Nodes — visible from the start, no animation
+.si-tools-learning__node {
+  fill: rgb(108, 92, 255);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// Last-layer nodes light up at step 2
+.si-tools-learning__node[data-tuned="true"] {
+  @include from-step-scoped("SI-llm-tools-learning", 2) {
+    fill: rgb(245, 140, 77);
+    filter: drop-shadow(0 0 0.625cqw rgba(245, 140, 77, 0.48));
+    transition: fill 220ms ease, filter 220ms ease;
+  }
+}
+
+// ── Tool icons ─────────────────────────────────────────────────────────────────
+
+.si-tools-learning__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25cqw;
+  align-self: center;
+  opacity: 0;
+
+  @include from-step-scoped("SI-llm-tools-learning", 1) {
+    opacity: 1;
+    transition: opacity 220ms ease;
+  }
+}
+
+.si-tools-learning__tool-icon {
+  width: 3cqw;
+  height: 3cqw;
+  color: rgba(0, 0, 0, 0.6);
+
+  &--left  { align-self: flex-start; margin-left: 0; }
+  &--right { align-self: flex-start; margin-left: 3cqw; }
+}

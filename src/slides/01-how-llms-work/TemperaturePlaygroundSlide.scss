@@ -1,0 +1,59 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-temperature {
+  display: grid;
+  grid-template-columns: 22.5cqw 1fr;
+  gap: 3.75cqw;
+  align-items: start;
+}
+
+.si-temperature__model-view {
+  display: block;
+}
+
+.si-temperature__table-stack {
+  display: grid;
+  width: min(100%, 31.25cqw);
+}
+
+.si-temperature__table {
+  grid-area: 1 / 1;
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease;
+}
+
+.si-temperature__table--top-choice {
+  opacity: 1;
+  transform: none;
+
+  @include from-step(1) {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.si-temperature__table--second-choice {
+  opacity: 0;
+  transform: scale(0.985);
+
+  @include from-step(1) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.si-temperature__chat {
+  height: 100%;
+  opacity: 0;
+  transform: translateY(1.25cqw);
+  transition: none;
+
+  @include from-step(2) {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 240ms ease,
+      transform 240ms ease;
+  }
+}

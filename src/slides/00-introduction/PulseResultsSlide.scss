@@ -1,0 +1,278 @@
+// ── Pulse Results Slide ────────────────────────────────────────────────────
+// Light/white background (standard Netlight theme). ContentLayout provides
+// the outer frame; this file styles only the body content.
+
+// ── Layout overrides scoped to this slide ──────────────────────────────────
+
+[data-intent="SI-pulse-results"] {
+  // Body grows to fill remaining space below the heading row.
+  .template-netlight-content-layout__body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// ── Body container ─────────────────────────────────────────────────────────
+
+.si-pulse-results {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  flex: 1;
+  min-height: 0;
+}
+
+// ── Prompt BrandBox (in headingAction slot) ────────────────────────────────
+
+.si-pulse-results__prompt {
+  padding: var(--nl-space-xs) var(--nl-space-md) !important;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--nl-space-sm);
+}
+
+.si-pulse-results__prompt-text {
+  margin: 0;
+  font-size: var(--nl-font-size-body);
+  line-height: var(--nl-line-height-snug);
+}
+
+// The /pulse command — bold purple on the orange-light BrandBox background.
+.si-pulse-results__command {
+  color: var(--nl-purple-dark);
+  font-weight: var(--nl-font-weight-bold);
+}
+
+// ── Waiting state ──────────────────────────────────────────────────────────
+
+.si-pulse-results__waiting {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--nl-font-size-h2);
+  color: var(--ai-color-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+// ── Results container ──────────────────────────────────────────────────────
+
+.si-pulse-results__results {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  min-height: 0;
+}
+
+.si-pulse-results__top-row {
+  flex: 1;
+  display: flex;
+  gap: var(--nl-gap-content);
+  min-height: 0;
+}
+
+// ── Participant counter ────────────────────────────────────────────────────
+
+.si-pulse-results__counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: var(--nl-border-width) solid var(--ai-color-border);
+  padding: var(--nl-space-sm) var(--nl-space-lg);
+  min-width: 11cqw;
+  flex-shrink: 0;
+}
+
+.si-pulse-results__count-number {
+  font-size: 5.5cqw;
+  font-weight: var(--nl-font-weight-bold);
+  color: var(--nl-purple-dark);
+  line-height: var(--nl-line-height-tight);
+}
+
+.si-pulse-results__count-label {
+  font-size: var(--nl-font-size-small);
+  color: var(--ai-color-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--nl-letter-spacing-wide);
+  font-weight: var(--nl-font-weight-bold);
+  margin-top: var(--nl-space-xs);
+}
+
+// ── Bar charts ─────────────────────────────────────────────────────────────
+
+.si-pulse-results__chart {
+  flex: 1;
+  border: var(--nl-border-width) solid var(--ai-color-border);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.si-pulse-results__chart-title {
+  font-size: var(--nl-font-size-small);
+  font-weight: var(--nl-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--nl-letter-spacing-wide);
+  color: var(--ai-color-muted);
+  margin: 0 0 var(--nl-space-xs);
+}
+
+.si-pulse-results__bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-evenly;
+}
+
+.si-pulse-results__bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+}
+
+.si-pulse-results__bar-label {
+  width: 6.5cqw;
+  font-size: var(--nl-font-size-small);
+  color: var(--ai-color-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.si-pulse-results__bar-track {
+  flex: 1;
+  height: 0.7cqw;
+  background: var(--ai-color-border);
+  overflow: hidden;
+}
+
+.si-pulse-results__bar-fill {
+  height: 100%;
+  background: var(--nl-purple-dark);
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.si-pulse-results__bar-count {
+  width: 2cqw;
+  text-align: right;
+  font-size: var(--nl-font-size-small);
+  color: var(--ai-color-muted);
+  flex-shrink: 0;
+}
+
+// ── Skill level stacked bar ────────────────────────────────────────────────
+
+.si-pulse-results__skill {
+  border: var(--nl-border-width) solid var(--ai-color-border);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  flex-shrink: 0;
+}
+
+.si-pulse-results__skill-bar {
+  margin-top: var(--nl-space-sm);
+  height: 1.6cqw;
+  display: flex;
+  overflow: hidden;
+  margin-bottom: var(--nl-space-xs);
+  gap: 2px;
+}
+
+.si-pulse-results__skill-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  span {
+    font-size: var(--nl-font-size-small);
+    font-weight: var(--nl-font-weight-bold);
+    white-space: nowrap;
+    padding: 0 var(--nl-space-xs);
+  }
+
+  // Purple scale — lightest to darkest
+  &--novice {
+    background: var(--nl-purple-light);
+    color: var(--nl-black);
+  }
+  &--developing {
+    background: var(--nl-purple);
+    color: var(--nl-black);
+  }
+  &--proficient {
+    background: var(--nl-purple-dark);
+    color: var(--nl-white);
+  }
+  &--advanced {
+    background: #3a38c8;
+    color: var(--nl-white);
+  } // deeper than purple-dark
+}
+
+.si-pulse-results__skill-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  font-size: var(--nl-font-size-small);
+  color: var(--ai-color-muted);
+}
+
+// ── Use case word cloud ────────────────────────────────────────────────────
+
+.si-pulse-results__cloud {
+  border: var(--nl-border-width) solid var(--ai-color-border);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  flex-shrink: 0;
+}
+
+.si-pulse-results__cloud-tags {
+  margin-top: var(--nl-space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nl-space-sm) var(--nl-space-md);
+}
+
+.si-pulse-results__cloud-tag {
+  // Font size scales from --nl-font-size-small (ratio=0) to just above body (ratio=1).
+  // Kept modest so tags don't compete with the slide heading.
+  font-size: calc(1.09375cqw + 0.4cqw * var(--tag-ratio, 0.5));
+  font-weight: var(--nl-font-weight-normal);
+  color: var(--nl-purple-dark);
+  text-transform: capitalize;
+  transition: font-size 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: var(--nl-line-height-snug);
+}
+
+.si-pulse-results__skill-dot {
+  width: var(--nl-space-xs);
+  height: var(--nl-space-xs);
+  flex-shrink: 0;
+
+  &--novice {
+    background: var(--nl-purple-light);
+  }
+  &--developing {
+    background: var(--nl-purple);
+  }
+  &--proficient {
+    background: var(--nl-purple-dark);
+  }
+  &--advanced {
+    background: #3a38c8;
+  }
+}

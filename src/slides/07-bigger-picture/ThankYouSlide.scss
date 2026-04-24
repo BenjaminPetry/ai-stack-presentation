@@ -1,0 +1,98 @@
+// Make the body column fill the full height of the content panel,
+// so the contact row can be pushed to the bottom.
+.template-netlight-image-content-layout:has(.si-thank-you) {
+  .template-netlight-image-content-layout__body {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.si-thank-you {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.si-thank-you__spacer {
+  flex: 1;
+}
+
+.si-thank-you__contact-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  margin-bottom: 1.875cqw; // 24px
+  gap: 3.125cqw; // 40px
+}
+
+.si-thank-you__speaker {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.875cqw; // 24px
+  flex: 1;
+  min-width: 0;
+}
+
+.si-thank-you__speaker-photo {
+  display: block;
+  width: 10.9375cqw; // 140px
+  height: 10.9375cqw;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 0.15625cqw solid var(--ai-color-text);
+}
+
+.si-thank-you__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.390625cqw; // 5px
+  min-width: 0;
+}
+
+.si-thank-you__name {
+  font-size: 2.1875cqw; // 28px
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.si-thank-you__role,
+.si-thank-you__company {
+  font-size: 1.5625cqw; // 20px
+  line-height: 1.3;
+  color: var(--ai-color-text);
+}
+
+.si-thank-you__email {
+  font-size: 1.5625cqw; // 20px
+  line-height: 1.3;
+  color: var(--ai-color-text);
+  text-decoration: underline;
+}
+
+.si-thank-you__qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  // gap: 0.9375cqw; // 12px
+  border: 0.15625cqw solid var(--ai-color-text);
+  //padding: 1.09375cqw; // 14px
+  flex-shrink: 0;
+  width: 9.28125cqw; // 170px
+  box-sizing: border-box;
+}
+
+.si-thank-you__linkedin-logo {
+  display: block;
+  width: 80%;
+  height: auto;
+}
+
+.si-thank-you__qr-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -0.875cqw; // 24px
+}

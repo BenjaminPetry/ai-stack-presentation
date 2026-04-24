@@ -1,0 +1,171 @@
+// ── ActivityLayout ──────────────────────────────────────────────────────────
+//
+// Presentation-local layout for activity / exercise slides.
+// Full-bleed background image with a semi-transparent overlay; structured
+// two-panel content area for task steps (left) and optional reference (right).
+//
+// The "YOUR TURN" badge and optional duration chip make the mode shift
+// immediately legible. The same image is used consistently across all
+// activity slides in the presentation to train a visual reflex in the audience.
+//
+// Geometry is owned by .ai-layout (core). All sizing uses cqw tokens so values
+// scale proportionally with the slide canvas.
+
+.demo-activity-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #1a1624; // dark fallback when no image is provided
+
+  // ── Background image ──────────────────────────────────────────────────────
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    z-index: 0;
+  }
+
+  // Semi-transparent overlay darkens the image so panels read clearly
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 1;
+  }
+
+  // ── Content layer ─────────────────────────────────────────────────────────
+
+  &__body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--nl-slide-padding);
+    justify-content: center;
+    gap: var(--nl-space-sm);
+  }
+
+  // ── Meta row: badge + duration ────────────────────────────────────────────
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__badge {
+    background: var(--nl-purple);
+    color: var(--nl-white);
+    font-family: var(--ai-font-heading);
+    font-size: var(--nl-font-size-small);
+    font-weight: var(--nl-font-weight-bold);
+    letter-spacing: var(--nl-letter-spacing-wide);
+    text-transform: uppercase;
+    padding: 0.375cqw 0.875cqw;
+    display: inline-block;
+  }
+
+  &__duration {
+    background: var(--nl-white);
+    color: var(--nl-black);
+    font-family: var(--ai-font-heading);
+    font-size: var(--nl-font-size-small);
+    font-weight: var(--nl-font-weight-bold);
+    padding: 0.375cqw 0.875cqw;
+    border: var(--nl-border-width) solid var(--nl-black);
+    box-shadow: var(--nl-shadow-box);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nl-space-xs);
+  }
+
+  // ── Heading ───────────────────────────────────────────────────────────────
+
+  &__heading {
+    color: var(--nl-white);
+    font-family: var(--ai-font-heading);
+    font-size: var(--nl-font-size-h2);
+    font-weight: var(--nl-font-weight-bold);
+    line-height: var(--nl-line-height-tight);
+    margin: 0;
+    text-shadow: var(--nl-shadow-text-on-image);
+  }
+
+  // ── Panels ────────────────────────────────────────────────────────────────
+
+  &__panels {
+    display: flex;
+    gap: var(--nl-gap-section);
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__task,
+  &__reference {
+    background: var(--nl-white);
+    color: var(--nl-black);
+    border: var(--nl-border-width) solid var(--nl-black);
+    box-shadow: var(--nl-shadow-box);
+    padding: var(--nl-slide-padding-sm);
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nl-space-sm);
+    font-size: var(--nl-font-size-body);
+    line-height: var(--nl-line-height-normal);
+
+    ol {
+      margin: 0;
+      padding-left: 1.875cqw;
+
+      li {
+        margin-bottom: var(--nl-space-sm);
+        padding-left: var(--nl-space-xs);
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__panel-heading {
+    font-family: var(--ai-font-heading);
+    font-size: var(--nl-font-size-h4);
+    font-weight: var(--nl-font-weight-bold);
+    letter-spacing: var(--nl-letter-spacing-wide);
+    text-transform: uppercase;
+    margin: 0;
+    padding-bottom: var(--nl-space-sm);
+    border-bottom: var(--nl-border-width) solid var(--nl-black);
+  }
+
+  // ── Prompt block ──────────────────────────────────────────────────────────
+  //
+  // Use inside a task step when you want to highlight the exact text
+  // the participant should type or paste into their agent.
+  //
+  // Usage: <span className="demo-activity-layout__prompt">...</span>
+
+  &__prompt {
+    display: block;
+    margin-top: var(--nl-space-xs);
+    padding: var(--nl-space-xs) var(--nl-space-sm);
+    background: var(--nl-beige);
+    border-left: 0.25cqw solid var(--nl-purple);
+    font-size: var(--nl-font-size-small);
+    font-style: italic;
+    line-height: var(--nl-line-height-relaxed);
+  }
+}

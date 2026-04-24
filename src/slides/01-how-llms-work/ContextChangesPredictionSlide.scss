@@ -1,0 +1,54 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-context-prediction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75cqw;
+  align-items: start;
+  padding-top: 1.25cqw;
+}
+
+.si-context-prediction__prompt {
+  display: flex;
+  align-items: center;
+  min-height: 5.625cqw;
+}
+
+p.si-context-prediction__text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 5.625cqw;
+  padding: 0;
+  font-size: var(--nl-font-size-h2);
+  font-weight: var(--nl-font-weight-bold);
+  color: var(--nl-purple);
+}
+
+.si-context-prediction__card {
+  width: min(100%, 31.25cqw);
+}
+
+.si-context-prediction__card .si-context-prediction__row--they,
+.si-context-prediction__card .si-context-prediction__row--things {
+  position: relative;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.si-context-prediction__card .si-context-prediction__row--things {
+  @include from-step(1) {
+    transform: translateY(calc(-100% - 0.9375cqw)) scale(1.015);
+    background: rgba(162, 154, 255, 0.5);
+    box-shadow: 0 0 0 0.1171875cqw rgba(108, 92, 255, 0.22);
+    z-index: 1;
+  }
+}
+
+.si-context-prediction__card .si-context-prediction__row--they {
+  @include from-step(1) {
+    transform: translateY(calc(100% + 0.9375cqw)) scale(0.985);
+  }
+}

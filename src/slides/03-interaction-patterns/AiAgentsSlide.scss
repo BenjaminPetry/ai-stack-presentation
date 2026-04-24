@@ -1,0 +1,49 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-ai-agents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.1875cqw; // 28px
+  height: 100%;
+}
+
+.si-ai-agents__agent-icon {
+  width: 7.8125cqw; // 100px
+  height: 7.8125cqw;
+}
+
+.si-ai-agents__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375cqw; // 12px
+  width: 25cqw; // 320px
+}
+
+.si-ai-agents__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25cqw; // 16px
+  padding: 0.9375cqw 1.5625cqw; // 12px 20px
+}
+
+.si-ai-agents__item-icon {
+  width: 2.8125cqw; // 36px
+  height: 2.8125cqw;
+  flex-shrink: 0;
+}
+
+.si-ai-agents__item-label {
+  font-size: 1.5625cqw; // 20px
+  font-weight: 600;
+}
+
+// ── Step animations ────────────────────────────────────────────────────────────
+
+.si-ai-agents__step--1 { @include fade-in(1); }
+.si-ai-agents__step--2 { @include fade-in(2); }
+.si-ai-agents__step--3 { @include fade-in(3); }
+.si-ai-agents__step--4 { @include fade-in(4); }
+.si-ai-agents__step--5 { @include fade-in(5); }

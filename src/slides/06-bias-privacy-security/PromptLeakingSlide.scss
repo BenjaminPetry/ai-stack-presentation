@@ -1,0 +1,4 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-prompt-leaking__user      { @include slide-up(1); }
+.si-prompt-leaking__assistant { @include slide-up(2); }

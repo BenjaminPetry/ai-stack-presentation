@@ -1,0 +1,30 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-prompt-injection-1__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+  align-items: start;
+  height: 100%;
+}
+
+.si-prompt-injection-1__box {
+  padding: 1.5cqw 2cqw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+p.si-prompt-injection-1__injected-text {
+  margin: 0;
+  font-size: 2.5cqw;
+  line-height: 1.5;
+  color: #fefefe;
+  transition: none;
+
+  @include from-step(3) {
+    color: #cccccc;
+    transition: color 400ms ease;
+  }
+}

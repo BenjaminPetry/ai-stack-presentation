@@ -1,0 +1,47 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-llm-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25cqw;
+  width: 100%;
+  max-width: 52cqw;
+}
+
+.si-llm-tools .demo-chat-display__message {
+  max-width: 22cqw;
+}
+
+.si-llm-tools .demo-chat-display__tool-call-request {
+  max-width: 28cqw;
+}
+
+.si-llm-tools .demo-chat-display__tool-call-reply {
+  max-width: 18cqw;
+}
+
+.si-llm-tools__system-prompt {
+  white-space: pre-line;
+}
+
+.si-llm-tools__chat {
+  align-content: start;
+}
+
+// ── Step-based animations ─────────────────────────────────────────────────────
+
+.si-llm-tools__msg--step-1 {
+  @include fade-in(1);
+}
+
+.si-llm-tools__msg--step-2 {
+  @include fade-in(2);
+}
+
+.si-llm-tools__msg--step-3 {
+  @include fade-in(3);
+}
+
+.si-llm-tools__msg--step-4 {
+  @include fade-in(4);
+}

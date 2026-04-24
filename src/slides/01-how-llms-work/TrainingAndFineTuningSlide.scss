@@ -1,0 +1,154 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-training__canvas {
+  display: grid;
+  gap: 1.875cqw;
+  min-height: 31.25cqw;
+  padding: 1.875cqw 2.1875cqw;
+}
+
+.si-training__top {
+  display: flex;
+  gap: 4.375cqw;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.si-training__label {
+  display: grid;
+  gap: 0.3125cqw;
+  flex: 1 1 0;
+}
+
+.si-training__label h2,
+.si-training__label p {
+  margin: 0;
+}
+
+.si-training__label h2 {
+  font-size: 1.875cqw;
+  font-weight: var(--nl-font-weight-bold);
+}
+
+.si-training__label p {
+  font-size: 1.09375cqw;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.si-training__label--foundation {
+  opacity: 1;
+  transition: opacity 220ms ease;
+
+  @include from-step(3) {
+    opacity: 0.45;
+  }
+}
+
+.si-training__label--tuning {
+  justify-items: start;
+  text-align: left;
+  opacity: 0.3;
+  transition: opacity 220ms ease;
+
+  @include from-step(3) {
+    opacity: 1;
+  }
+}
+
+.si-training__stage {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5cqw;
+  align-items: center;
+  min-height: 20.3125cqw;
+}
+
+.si-training__network-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.si-training__network {
+  width: 100%;
+  max-width: 33.59375cqw;
+  overflow: visible;
+}
+
+.si-training__connection {
+  stroke: rgba(49, 46, 111, 0.16);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+
+  @include from-step(2) {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition:
+      opacity 180ms ease,
+      stroke-dashoffset 340ms ease;
+    transition-delay: calc(var(--connection-index) * 18ms);
+  }
+
+  @include from-step(4) {
+    stroke: rgba(108, 92, 255, 0.28);
+  }
+}
+
+.si-training__node {
+  fill: rgb(108, 92, 255);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.7);
+
+  @include from-step(1) {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+    transition-delay: calc(var(--node-index) * 36ms);
+  }
+}
+
+.si-training__node[data-tuned="true"] {
+  @include from-step(4) {
+    fill: rgb(245, 140, 77);
+    filter: drop-shadow(0 0 0.625cqw rgba(245, 140, 77, 0.48));
+    transition:
+      fill 220ms ease,
+      filter 220ms ease;
+  }
+}
+
+.si-training__messages {
+  align-self: center;
+  min-height: 12.5cqw;
+}
+
+.si-training__message {
+  opacity: 0;
+  transform: translateX(0.9375cqw);
+
+  @include from-step(3) {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease;
+    transition-delay: calc(var(--message-index) * 85ms);
+  }
+}
+
+@media screen and (max-aspect-ratio: 4 / 3) {
+  .si-training__top,
+  .si-training__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .si-training__messages {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,115 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+// ── Initial hidden state — scoped to prevent affecting other activity slides ─
+
+.ai-slide-frame__surface[data-intent="SI-weather-skill-challenge"] {
+  .demo-activity-layout__task > p {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+
+  .demo-activity-layout__prompt {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+
+  .demo-activity-layout__task ol li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+
+  .demo-activity-layout__reference {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: none;
+  }
+
+  .demo-activity-layout__reference p {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+}
+
+// ── Step reveals ────────────────────────────────────────────────────────────
+
+// Step 1: goal paragraph
+.demo-activity-layout__task > p {
+  @include from-step-scoped("SI-weather-skill-challenge", 1) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Step 2: hint block
+.demo-activity-layout__prompt {
+  @include from-step-scoped("SI-weather-skill-challenge", 2) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Steps 3–5: task list items one by one
+.demo-activity-layout__task ol li:nth-child(1) {
+  @include from-step-scoped("SI-weather-skill-challenge", 3) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__task ol li:nth-child(2) {
+  @include from-step-scoped("SI-weather-skill-challenge", 4) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__task ol li:nth-child(3) {
+  @include from-step-scoped("SI-weather-skill-challenge", 5) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Step 6: reference panel slides in — heading visible immediately
+.demo-activity-layout__reference {
+  @include from-step-scoped("SI-weather-skill-challenge", 6) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+// Steps 7–9: reference items one by one
+// p:nth-child(2/3/4) because the h2 panel heading is nth-child(1)
+.demo-activity-layout__reference p:nth-child(2) {
+  @include from-step-scoped("SI-weather-skill-challenge", 7) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__reference p:nth-child(3) {
+  @include from-step-scoped("SI-weather-skill-challenge", 8) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}
+
+.demo-activity-layout__reference p:nth-child(4) {
+  @include from-step-scoped("SI-weather-skill-challenge", 9) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+}

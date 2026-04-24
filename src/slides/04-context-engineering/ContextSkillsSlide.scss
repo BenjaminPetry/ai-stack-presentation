@@ -1,0 +1,36 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-context-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875cqw; // 24px
+  width: 100%;
+}
+
+.si-context-skills__quote { @include slide-up(1); }
+
+.si-context-skills__list {
+  list-style: disc;
+  padding-left: 1.5625cqw; // 20px
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375cqw; // 12px
+}
+
+.si-context-skills__item {
+  font-size: 1.71875cqw; // 22px
+  line-height: 1.4;
+
+  code {
+    font-family: monospace;
+    font-size: 1.09375cqw; // 14px
+    background: var(--ai-color-border);
+    padding: 0.15625cqw 0.46875cqw;
+    border-radius: 0.3125cqw;
+  }
+}
+
+.si-context-skills__item--1 { @include slide-up(2); }
+.si-context-skills__item--2 { @include slide-up(3); }
+.si-context-skills__item--3 { @include slide-up(4); }

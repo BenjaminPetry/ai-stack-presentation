@@ -1,0 +1,5 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+.si-coding-agent-definition__reveal {
+  @include fade-in(1);
+}

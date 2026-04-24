@@ -1,0 +1,76 @@
+@use '@benjaminpetry/ai-slides-core/styles/step-mixins' as *;
+
+// Larger text in the task panel — instructions need to be readable from the back.
+// Uses the data-intent attribute (set by SlideFrame) so the override is scoped
+// without the descendant-selector problem.
+[data-intent="SI-audience-setup"] .demo-activity-layout__task {
+  font-size: var(--nl-font-size-h3);
+}
+
+[data-intent="SI-audience-setup"] .demo-activity-layout__task ol li {
+  font-size: var(--nl-font-size-body);
+}
+
+[data-intent="SI-audience-setup"] .demo-activity-layout__prompt {
+  font-size: var(--nl-font-size-body);
+}
+
+[data-intent="SI-audience-setup"] .si-audience-setup__option-label {
+  font-size: var(--nl-font-size-small);
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: var(--nl-letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--ai-color-muted);
+  margin: 0;
+}
+
+[data-intent="SI-audience-setup"] .si-audience-setup__download {
+  font-size: var(--nl-font-size-body);
+  margin: 0;
+  line-height: var(--nl-line-height-snug);
+}
+
+[data-intent="SI-audience-setup"] .si-audience-setup__divider {
+  text-align: center;
+  font-size: var(--nl-font-size-small);
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: var(--nl-letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--ai-color-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: var(--nl-border-width);
+    background: var(--ai-color-border);
+  }
+}
+
+// Task panel box — always visible (Option 1 is shown immediately)
+// Step 1: divider + Option 2 section appear together
+.si-audience-setup__divider {
+  @include fade-in-scoped("SI-audience-setup", 1);
+}
+
+.si-audience-setup__option2 {
+  @include slide-up-scoped("SI-audience-setup", 1);
+
+  // Option 2 steps appear one by one after the section reveals
+  li:nth-child(1) { @include slide-up-scoped("SI-audience-setup", 2); }
+  li:nth-child(2) { @include slide-up-scoped("SI-audience-setup", 3); }
+  li:nth-child(3) { @include slide-up-scoped("SI-audience-setup", 4); }
+  li:nth-child(4) { @include slide-up-scoped("SI-audience-setup", 5); }
+}
+
+// Reference panel box appears after all task steps, then items appear one by one
+.demo-activity-layout__reference {
+  @include scale-in-scoped("SI-audience-setup", 6);
+
+  p:nth-child(2) { @include slide-up-scoped("SI-audience-setup", 6); }
+  p:nth-child(3) { @include slide-up-scoped("SI-audience-setup", 7); }
+  p:nth-child(4) { @include slide-up-scoped("SI-audience-setup", 8); }
+}

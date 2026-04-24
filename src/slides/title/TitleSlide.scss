@@ -1,0 +1,28 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+// Non-animation overrides — scoped via the slide className on the surface.
+// These are regular CSS selectors (no step mixin), so the descendant structure
+// is intentional and correct here.
+.si-title-slide {
+  .template-netlight-full-image-layout__content {
+    padding: 4cqw;
+    gap: 1cqw;
+  }
+
+  h1 {
+    font-size: 4cqw;
+  }
+
+  h3 {
+    margin-top: 1cqw;
+    font-size: 2.2cqw;
+    font-weight: 300;
+  }
+}
+
+// Animation — must NOT nest inside .si-title-slide because that class sits on
+// .ai-slide-frame__surface itself, making it the same element as [data-step].
+// Use the scoped variant which generates the correct compound selector.
+.template-netlight-full-image-layout__content {
+  @include fade-out-scoped("SI-title-slide", 1);
+}

@@ -1,0 +1,107 @@
+@use "@benjaminpetry/ai-slides-core/styles/step-mixins" as *;
+
+.si-mcp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.si-mcp__diagram {
+  width: 46cqw;
+}
+
+// ── Override tools slot to allow taller content ────────────────────────────────
+
+.si-mcp__diagram .llm-app-diagram__tools-slot {
+  aspect-ratio: unset;
+  height: auto;
+}
+
+// ── Registered MCPs box ────────────────────────────────────────────────────────
+
+.si-mcp__mcp-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+  padding: 0.703125cqw 0.9375cqw;
+  width: 100%;
+}
+
+.si-mcp__mcp-title {
+  font-size: 0.78125cqw;
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.si-mcp__mcp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15cqw;
+}
+
+.si-mcp__mcp-name {
+  font-size: 1.40625cqw;
+  font-weight: var(--nl-font-weight-bold);
+  color: rgba(0, 0, 0, 0.82);
+}
+
+.si-mcp__mcp-url {
+  font-size: 1.09375cqw;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+// ── System prompt inside chat box ─────────────────────────────────────────────
+
+.si-mcp__system-prompt {
+  display: grid;
+  gap: 0.234375cqw;
+}
+
+.si-mcp__system-prompt-role {
+  font-size: 0.78125cqw;
+  font-weight: var(--nl-font-weight-bold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.si-mcp__system-prompt-text {
+  font-size: 1.015625cqw;
+  line-height: 1.3;
+  color: rgba(0, 0, 0, 0.82);
+  margin: 0;
+}
+
+.si-mcp__tool-list {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 1.015625cqw;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.82);
+}
+
+// ── Step animations ────────────────────────────────────────────────────────────
+
+// Step 1: Registered MCPs box fades in
+.si-mcp .llm-app-diagram__tools-slot {
+  opacity: 0;
+
+  @include from-step-scoped("SI-mcp", 1) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}
+
+// Step 2: System prompt (chat box) fades in
+.si-mcp .llm-app-diagram__chat {
+  opacity: 0;
+
+  @include from-step-scoped("SI-mcp", 2) {
+    opacity: 1;
+    transition: opacity 280ms ease;
+  }
+}

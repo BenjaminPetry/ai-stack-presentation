@@ -1,0 +1,31 @@
+.si-llm-with-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.si-llm-with-tools__diagram {
+  width: 46cqw;
+}
+
+// ── Tools row: two side-by-side LabeledNodes ──────────────────────────────────
+
+.si-llm-with-tools__diagram .llm-app-diagram__tools-slot {
+  aspect-ratio: unset;
+  height: auto;
+}
+
+.si-llm-with-tools__tools-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625cqw;
+  width: 100%;
+
+  .template-netlight-brand-box {
+    flex: 1;
+    justify-content: center;
+    padding: 0.625cqw 0.5cqw;
+  }
+}
