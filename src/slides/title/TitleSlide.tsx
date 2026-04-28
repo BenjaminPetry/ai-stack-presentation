@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { FullImageLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import titleSlideBg from "../../assets/title-slide-bg.png";
 import "./TitleSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "title",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function TitleSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} className="si-title-slide" totalSteps={1}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} className="si-title-slide" totalSteps={1} settings={slideSettings}>
       <FullImageLayout imageSrc={titleSlideBg}>
         <h1>The AI Stack Every Consultant Should Understand</h1>
         <h2>From LLMs to Agents</h2>

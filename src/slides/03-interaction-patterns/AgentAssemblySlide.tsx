@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { UserRoundCog } from "lucide-react";
 import "./AgentAssemblySlide.scss";
@@ -46,9 +46,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function AgentAssemblySlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={2}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={2} settings={slideSettings}>
       <ContentLayout heading="AI-Agents">
         <div className="si-agent-assembly">
 

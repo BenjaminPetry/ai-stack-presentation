@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import promptInjection from "../../assets/Prompt-Injection.png";
 import "./PromptInjectionSlide.scss";
@@ -10,10 +10,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function PromptInjectionSlide2() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ContentLayout heading="Prompt Injection">
         <BrandBox className="si-prompt-injection__image-box">
           <img

@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { Slide, useIsLive, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, useIsLive, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, BrandBox } from "@benjaminpetry/ai-slides-template-netlight";
 import "./PulseResultsSlide.scss";
 
@@ -10,6 +10,8 @@ export const slideIntent: SlideIntent = {
   notes: "*\"Let's see who's in the room.\"*\nDon't read the charts out loud — let people find themselves first. Give it 10–15 seconds of silence.\nThen anchor the room: acknowledge the dominant tool, the range of skill levels, and one emotion that stands out.\nIf emotions are split (excited + cautious) — that's a perfect opening: *\"This is exactly the tension we're here to talk about.\"*\nIf the participant count is low: keep the slide up a bit longer, say *\"a few more responses coming in.\"*\nUse the skill spread to calibrate your pacing for the next section — more novices means more context, more advanced means you can go faster and lean on examples.\nTransition: *\"Great. Now let's talk about why this matters for your work.\"* → move to the introduction section.",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -248,7 +250,7 @@ function PulseContent() {
 
 export function PulseResultsSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ContentLayout
         heading="Who's in the room?"
         headingAction={

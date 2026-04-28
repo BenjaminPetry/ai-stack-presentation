@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import "./GenAiSubsetSlide.scss";
 
@@ -10,6 +10,8 @@ export const slideIntent: SlideIntent = {
   notes: "*\"The first step is to understand what we are actually talking about.\"*\nReveal the layers from outside to inside.\nEmphasize that generative AI is one subset of AI, not the whole field.\nNote why GenAI feels so dominant: it creates outputs every person can immediately relate to.",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const LAYERS = [
@@ -62,7 +64,7 @@ const LAYERS = [
 
 export function GenAiSubsetSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={LAYERS.length}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={LAYERS.length} settings={slideSettings}>
       <ContentLayout heading="GenAI in the Context of AI">
         <div className="si-genai-subset__stack">
           {LAYERS.map((layer, index) => (

@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { Wrench } from "lucide-react";
 import "./LlmToolsLearningSlide.scss";
@@ -54,9 +54,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function LlmToolsLearningSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={2}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={2} settings={slideSettings}>
       <ContentLayout heading="How the Model Learns to Use Tools">
         <BrandBox color="orange" shade="light" border shadow className="si-tools-learning__canvas">
 

@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageSectionTitleLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import sectionBg from "../../assets/coding-agents-in-practice-section-bg.png";
 
@@ -10,10 +10,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function CodingAgentsInPracticeTitleSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ImageSectionTitleLayout
         title="Coding Agents in Practice"
         imageSrc={sectionBg}

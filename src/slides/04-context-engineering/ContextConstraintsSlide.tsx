@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import contextConstraintsPhoto from "../../assets/context-constraints-photo.png";
 import "./ContextConstraintsSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function ContextConstraintsSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={3}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={3} settings={slideSettings}>
       <ImageContentLayout
         heading="Why More Context Isn't Enough"
         imageSrc={contextConstraintsPhoto}

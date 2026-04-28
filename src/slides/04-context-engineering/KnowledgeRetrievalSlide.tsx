@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { Globe, Database, Network, Layers, FileText } from "lucide-react";
 import "./KnowledgeRetrievalSlide.scss";
@@ -10,10 +10,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function KnowledgeRetrievalSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={5}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={5} settings={slideSettings}>
       <ContentLayout heading="How Agents Access Knowledge">
         <div className="si-knowledge-retrieval">
           <div className="si-knowledge-retrieval__nodes">

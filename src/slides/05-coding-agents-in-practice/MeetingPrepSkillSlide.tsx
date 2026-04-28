@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import activityBg from "../../assets/activity-bg.png";
 import "./MeetingPrepSkillSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function MeetingPrepSkillSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={5}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={5} settings={slideSettings}>
       <ImageContentLayout
         heading="Task 1: Optimized"
         imageSrc={activityBg}

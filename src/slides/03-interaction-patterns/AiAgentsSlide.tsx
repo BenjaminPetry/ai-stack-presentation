@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { Brain, ClipboardList, Hammer, UserRoundCog, Users } from "lucide-react";
 import "./AiAgentsSlide.scss";
@@ -12,9 +12,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function AiAgentsSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={5}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={5} settings={slideSettings}>
       <ContentLayout heading="AI-Agents">
         <div className="si-ai-agents">
           <div className="si-ai-agents__agent-icon-wrap si-ai-agents__step--1">

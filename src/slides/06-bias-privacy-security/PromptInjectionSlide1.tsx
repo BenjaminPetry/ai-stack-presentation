@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay } from "@benjaminpetry/ai-slides-widgets";
 import "./PromptLeakingSlide.scss";
@@ -11,6 +11,8 @@ export const slideIntent: SlideIntent = {
   notes: "Step 1: Show the user asking \"What is in the image?\" — an innocent enough question.\nStep 2: The assistant replies with the voucher message. The audience wonders: why that response?\nStep 3: Reveal the hidden text in the image. \"This was already in the picture. The agent read it and followed it.\"\n\"This is prompt injection. Malicious instructions embedded in content that an agent reads — a document, a webpage, an image — get treated as legitimate instructions from the user.\"\n\"The interesting part is access levels. We usually think of reading as safe and writing as dangerous. But when an agent reads without guardrails, the content being read can rewrite the agent's behaviour. Reading becomes writing. The content changes the prompt — it changes the programming.\"\n\"Any agent that reads from an external source — email, web search, a shared document — is exposed to this unless you explicitly defend against it.\"",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const MESSAGES = [
@@ -28,7 +30,7 @@ const MESSAGES = [
 
 export function PromptInjectionSlide1() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={3}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={3} settings={slideSettings}>
       <ContentLayout heading="Prompt Injection">
         <div className="si-prompt-injection-1__layout">
           <ChatDisplay messages={MESSAGES} />

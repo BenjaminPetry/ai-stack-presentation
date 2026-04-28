@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import demoRepoIntro from "../../assets/demo-repo-intro.png";
 import { PatternInfoCard } from "../../components/PatternInfoCard";
@@ -13,10 +13,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function DemoRepoIntroSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={1}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={1} settings={slideSettings}>
       <ImageContentLayout
         heading="Your Toolkit"
         imageSrc={demoRepoIntro}

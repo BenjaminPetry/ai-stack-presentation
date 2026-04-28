@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { ShieldCheck, Zap, Terminal, GitBranch } from "lucide-react";
 import "./CodingAgentLeversSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function CodingAgentLeversSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={4}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={4} settings={slideSettings}>
       <ContentLayout heading="Four Ways to Shape Your Agent">
         <div className="si-coding-agent-levers">
           <div className="si-coding-agent-levers__nodes">

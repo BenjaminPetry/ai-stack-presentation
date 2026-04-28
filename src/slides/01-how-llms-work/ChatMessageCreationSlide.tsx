@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { Brain } from "lucide-react";
 import { ChatDisplay, PredictionTable } from "@benjaminpetry/ai-slides-widgets";
@@ -13,7 +13,10 @@ export const slideIntent: SlideIntent = {
   notes:
     '1. **User message + first prediction**\nAssume the user sends "How are you?". That message goes into the language model as input. The model runs its probability table and decides the first token is "I".\n2. **Context grows with each token**\nNow both messages — "How are you?" and "I" — are given back to the large language model together. Based on those two messages it predicts the next most likely token: "am". So "am" is appended.\n3. **Loop continues**\nThe full context so far — user message plus the growing assistant reply — is fed in again. The model might decide "I am going", so "going" (or "fine" after sampling) is added.\n4. **Closing the response**\nThis repeats until the model produces the end token that signals it is done. Each step the context window gets a little longer. **That is how a chat response is created — not in one shot, but token by token, always re-reading the entire conversation so far.**\n5. **Transition**\nEverything we have seen on this slide — the user message, the assistant reply, and every intermediate token — was part of what the model was given as input at each step. That entire input is called the **context window**, and the next slide is about exactly that.',
   type: "content",
-  pdfSteps: true
+};
+
+export const slideSettings: SlideSettings = {
+  pdfSteps: true,
 };
 
 // ── Token probability tables ──────────────────────────────────────────────────
@@ -112,7 +115,7 @@ const CHAT_STATES = [
 
 export function ChatMessageCreationSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={11} pdfSteps={slideIntent.pdfSteps}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={11} settings={slideSettings}>
       <ContentLayout heading="How Chat Messages Are Created">
         <div className="si-chat-creation__layout">
           {/* Chat panel — overlay grid, one state visible at a time */}

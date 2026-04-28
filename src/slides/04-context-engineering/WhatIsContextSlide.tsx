@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { BookOpen, Clock, Database, Wrench, Brain } from "lucide-react";
 import "./WhatIsContextSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function WhatIsContextSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={5}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={5} settings={slideSettings}>
       <ContentLayout heading="Context Is More Than a Prompt">
         <div className="si-what-is-context">
           <div className="si-what-is-context__nodes">

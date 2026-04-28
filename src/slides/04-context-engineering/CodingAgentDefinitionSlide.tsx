@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageQuoteLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import codingAgentDefinitionPhoto from "../../assets/coding-agent-definition-photo.png";
 import "./CodingAgentDefinitionSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function CodingAgentDefinitionSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={1}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={1} settings={slideSettings}>
       <ImageQuoteLayout
         imageSrc={codingAgentDefinitionPhoto}
         imageAlt="Craftsperson at a workbench, tools ready, about to begin a task"

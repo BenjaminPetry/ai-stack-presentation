@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { CircleCheck, ClipboardCheck, ClipboardList, Inbox, Settings2 } from "lucide-react";
 import { WorkflowNode } from "../../components/WorkflowNode";
@@ -13,9 +13,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function AiAgentLifecycleSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={6}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={6} settings={slideSettings}>
       <ContentLayout heading="AI-Agents – Lifecycle">
         <div className="si-lifecycle__outer">
           <div className="si-lifecycle">

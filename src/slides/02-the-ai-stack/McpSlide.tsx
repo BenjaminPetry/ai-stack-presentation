@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { Monitor } from "lucide-react";
 import { LlmApplicationDiagram } from "../../components/LlmApplicationDiagram";
@@ -13,9 +13,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function McpSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={2}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={2} settings={slideSettings}>
       <ContentLayout heading="Model Context Protocol (MCP)">
         <div className="si-mcp">
           <LlmApplicationDiagram

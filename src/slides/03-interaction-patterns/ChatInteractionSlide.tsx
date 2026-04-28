@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay, SystemPromptBox } from "@benjaminpetry/ai-slides-widgets";
 import chatInteractionPhoto from "../../assets/chat-interaction-photo.png";
@@ -11,6 +11,8 @@ export const slideIntent: SlideIntent = {
   notes: "\"Let's start with the one everyone knows: chat.\"\n\"Chat is a stateless, turn-based dialogue. You send a message, the model responds.\"\n\"But what makes it work well is this — \" (point to system prompt) \"— the system prompt. It defines who the model is and how it should behave.\"\n\"Click to reveal: user asks a consulting question. Click again: the model responds with something actually useful — because the system prompt shaped it.\"\n\"The same model, with a different system prompt, would give a completely different answer.\"",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const MESSAGES = [
@@ -30,7 +32,7 @@ const MESSAGES = [
 
 export function ChatInteractionSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={2}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={2} settings={slideSettings}>
       <ImageContentLayout
         heading="Chat Interaction"
         imageSrc={chatInteractionPhoto}

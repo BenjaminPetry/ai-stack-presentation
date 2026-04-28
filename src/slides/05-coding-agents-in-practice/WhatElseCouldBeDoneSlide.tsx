@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageSectionTitleLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import whatElseBg from "../../assets/what-else-could-be-done.png";
 
@@ -9,10 +9,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function WhatElseCouldBeDoneSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ImageSectionTitleLayout
         title="What Else Could Your Agent Build?"
         imageSrc={whatElseBg}

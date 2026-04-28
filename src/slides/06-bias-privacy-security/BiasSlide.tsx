@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay } from "@benjaminpetry/ai-slides-widgets";
 import biasImage from "../../assets/bias.jpg";
@@ -12,6 +12,8 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 const MESSAGES = [
   {
@@ -22,7 +24,7 @@ const MESSAGES = [
 
 export function BiasSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ImageContentLayout
         heading="Bias"
         imageSrc={biasImage}

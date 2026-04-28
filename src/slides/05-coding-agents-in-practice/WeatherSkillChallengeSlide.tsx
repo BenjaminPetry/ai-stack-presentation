@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ActivityLayout } from "../../layouts/ActivityLayout";
 import activityBg from "../../assets/activity-bg.png";
 import "./WeatherSkillChallengeSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function WeatherSkillChallengeSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={9}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={9} settings={slideSettings}>
       <ActivityLayout
         heading="Task 2: Get Weather"
         duration={7}

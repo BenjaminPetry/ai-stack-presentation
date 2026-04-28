@@ -12,8 +12,8 @@
     "update": "npm install @benjaminpetry/ai-slides-core@latest @benjaminpetry/ai-slides-template-netlight@latest @benjaminpetry/ai-slides-widgets@latest"
   },
   "dependencies": {
-    "@benjaminpetry/ai-slides-core": "^0.1.8",
-    "@benjaminpetry/ai-slides-template-netlight": "^0.1.13",
+    "@benjaminpetry/ai-slides-core": "^0.1.10",
+    "@benjaminpetry/ai-slides-template-netlight": "^0.1.15",
     "@benjaminpetry/ai-slides-widgets": "^0.1.1",
     "lucide-react": "^0.542.0",
     "openai": "^6.32.0",

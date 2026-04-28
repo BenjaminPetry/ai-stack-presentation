@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import "./TokenizationSlide.scss";
 
@@ -9,6 +9,8 @@ export const slideIntent: SlideIntent = {
   notes: "Start with the sentence as normal text, then reveal the token chips.\nMake the key point explicit: a token is not necessarily a word.\nCall out the special token example because it prepares the audience for later explanations of tool calls, message boundaries, or stopping conditions.",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const TOKENS = [
@@ -54,7 +56,7 @@ function createSentence(useColor: boolean) {
 
 export function TokenizationSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} className="si-token-slide" totalSteps={3}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} className="si-token-slide" totalSteps={3} settings={slideSettings}>
       <ContentLayout heading="Tokens">
         <div className="si-token-slide__canvas">
           {createSentence(false)}

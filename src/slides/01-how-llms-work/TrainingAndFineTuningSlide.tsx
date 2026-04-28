@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay } from "@benjaminpetry/ai-slides-widgets";
 import "./TrainingAndFineTuningSlide.scss";
@@ -10,6 +10,8 @@ export const slideIntent: SlideIntent = {
   notes: "On the left: the expensive part, where the foundation model is created.\nLarge companies usually do this stage because it needs huge amounts of data and compute.\nOn the right: fine-tuning with many chat-style examples.\nThe important simplification is that this later stage adjusts the model toward conversation behavior, especially in the later layers.",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const NODES = [
@@ -60,7 +62,7 @@ const MESSAGE_SNIPPETS = [
 
 export function TrainingAndFineTuningSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={4}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={4} settings={slideSettings}>
       <ContentLayout heading="How the Model Learns to Chat">
         <BrandBox color="orange" shade="light" border shadow className="si-training__canvas">
           <div className="si-training__top">

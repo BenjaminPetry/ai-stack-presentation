@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { PredictionTable } from "@benjaminpetry/ai-slides-widgets";
 import "./NextTokenPredictionSlide.scss";
@@ -11,6 +11,8 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 const ROWS = [
   { label: "you", value: "50%" },
@@ -22,7 +24,7 @@ const ROWS = [
 
 export function NextTokenPredictionSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={1}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={1} settings={slideSettings}>
       <ContentLayout heading="Predicting the Next Word">
         <div className="si-next-token">
           <div className="si-next-token__prompt">

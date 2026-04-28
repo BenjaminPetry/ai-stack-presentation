@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { Monitor, TrendingUp, Cloud } from "lucide-react";
 import { LlmApplicationDiagram } from "../../components/LlmApplicationDiagram";
@@ -29,9 +29,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function LlmWithToolsSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ContentLayout heading="Chat GenAI Applications">
         <div className="si-llm-with-tools">
           <LlmApplicationDiagram

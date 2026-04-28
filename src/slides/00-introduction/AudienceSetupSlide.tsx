@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ActivityLayout } from "../../layouts/ActivityLayout";
 import activityBg from "../../assets/activity-bg.png"; // TODO: replace if a better activity image is generated (TASK-0005)
 import "./AudienceSetupSlide.scss";
@@ -11,10 +11,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function AudienceSetupSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} className="si-audience-setup" totalSteps={7}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} className="si-audience-setup" totalSteps={7} settings={slideSettings}>
       <ActivityLayout
         heading="Open your laptop — we're starting"
         duration={2}

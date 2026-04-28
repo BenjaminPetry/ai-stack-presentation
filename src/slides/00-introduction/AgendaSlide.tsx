@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import agendaBg from "../../assets/agenda-bg.png";
 import "./AgendaSlide.scss";
@@ -10,6 +10,8 @@ export const slideIntent: SlideIntent = {
   notes: "Walk through the agenda as a narrative, not a list. Reveal each item as you talk to it:\n*\"We start by understanding how the models actually work — what they do under the hood.\"*\n*\"Then we look at what exists around the model that makes it more powerful — the stack of tools, interfaces, and connections on top.\"*\n*\"From there we explore the different patterns for how you can interact with AI — from chat all the way to autonomous agents.\"*\n*\"That brings us to the two biggest practical challenges. First: context engineering — because quality scales with the quality of context you provide. Second: coding agents in practice — where we'll actually build something together, so you leave with a concrete experience, not just theory.\"*\n*\"And then we close with the bigger picture: what all of this means for the work we do as consultants, and where things are heading.\"*\nKeep the tone forward-moving. The goal is that by the end of this slide, participants feel like they understand the logic of the session — not just the list of topics.",
   type: "structure",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 const SECTIONS = [
@@ -24,7 +26,7 @@ const SECTIONS = [
 
 export function AgendaSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={SECTIONS.length}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={SECTIONS.length} settings={slideSettings}>
       <ImageContentLayout
         heading="Agenda"
         imageSrc={agendaBg}

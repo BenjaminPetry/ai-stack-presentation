@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import jailbreaking1 from "../../assets/Jailbreaking1.png";
 import "./JailbreakingSlide.scss";
@@ -12,9 +12,11 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function JailbreakingSlide1() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} settings={slideSettings}>
       <ContentLayout heading="Jailbreaking">
         <img
           src={jailbreaking1}

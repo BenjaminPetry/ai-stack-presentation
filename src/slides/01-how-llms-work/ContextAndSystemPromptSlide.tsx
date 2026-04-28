@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay, LlmMiniChat, SystemPromptBox } from "@benjaminpetry/ai-slides-widgets";
 import "./ContextAndSystemPromptSlide.scss";
@@ -11,6 +11,8 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 const CHAT_MESSAGES = [
   { role: "user" as const, text: "How are you?" },
@@ -21,7 +23,7 @@ const SYSTEM_PROMPT = "You are a helpful assistant.";
 
 export function ContextAndSystemPromptSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={2}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={2} settings={slideSettings}>
       <ContentLayout heading="Context and System Prompt">
         <div className="si-context-system">
 

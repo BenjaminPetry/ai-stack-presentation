@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import flippedInteractionPatternPhoto from "../../assets/flipped-interaction-pattern-photo.png";
 import { PatternInfoCard } from "../../components/PatternInfoCard";
@@ -12,10 +12,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function FlippedInteractionPatternSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={3}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={3} settings={slideSettings}>
       <ImageContentLayout
         heading="Flipped Interaction Pattern"
         imageSrc={flippedInteractionPatternPhoto}

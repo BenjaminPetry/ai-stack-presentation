@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout, LabeledNode } from "@benjaminpetry/ai-slides-template-netlight";
 import { Monitor, Wrench } from "lucide-react";
 import { LlmApplicationDiagram } from "../../components/LlmApplicationDiagram";
@@ -14,6 +14,8 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 const CHAT_MESSAGES = [
   { id: "q", role: "user" as const, text: "What is the capital of France?" },
@@ -22,7 +24,7 @@ const CHAT_MESSAGES = [
 
 export function LlmInApplicationSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={4}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={4} settings={slideSettings}>
       <ContentLayout heading="Chat GenAI Applications">
         <div className="si-llm-in-app">
           <LlmApplicationDiagram

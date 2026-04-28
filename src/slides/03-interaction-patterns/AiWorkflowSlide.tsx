@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { Brain, Database, Headset, Mail } from "lucide-react";
 import { WorkflowNode } from "../../components/WorkflowNode";
@@ -11,6 +11,8 @@ export const slideIntent: SlideIntent = {
   notes: "\"The next step up from chat: a workflow. You stop prompting manually — instead, you design the flow.\"\nWalk through the diagram as each node appears (10 animation steps).\n\"A customer email comes in. Step one: classify it. Is it a complaint or a product request?\"\n\"Each branch then retrieves the right data, runs a second LLM call with its own system prompt, and produces a different output.\"\n\"Three separate system prompts. Three distinct LLM calls. Zero human decision-making in the loop.\"\n\"This is not an agent — the model doesn't choose what to do next. The flow is deterministic. You define the branches.\"\n\"The power: it's reliable, auditable, and far more capable than a single chat turn.\"",
   type: "content",
 };
+
+export const slideSettings: SlideSettings = {};
 
 
 function BranchConnector() {
@@ -69,7 +71,7 @@ function BranchConnector() {
 
 export function AiWorkflowSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={10}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={10} settings={slideSettings}>
       <ContentLayout heading="AI-Workflow">
         <div className="si-ai-workflow__outer">
           <div className="si-ai-workflow">

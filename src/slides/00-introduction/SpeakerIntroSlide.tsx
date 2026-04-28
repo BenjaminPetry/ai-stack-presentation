@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { SpeakerIntroLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import speaker from "../../assets/Benjamin-Petry.jpg";
 
@@ -10,10 +10,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function SpeakerIntroSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={3}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={3} settings={slideSettings}>
       <SpeakerIntroLayout
         name="Benjamin Petry"
         role="User Researcher, UX Designer, Frontend Developer"

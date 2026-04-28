@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ImageSectionTitleLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import theAiStackBg from "../../assets/the-ai-stack-section-bg.png";
 
@@ -10,9 +10,11 @@ export const slideIntent: SlideIntent = {
   type: "structure",
 };
 
+export const slideSettings: SlideSettings = {};
+
 export function TheAiStackTitleSlide() {
   return (
-    <Slide intentId={slideIntent.id}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} settings={slideSettings}>
       <ImageSectionTitleLayout
         title="The AI Stack"
         imageSrc={theAiStackBg}

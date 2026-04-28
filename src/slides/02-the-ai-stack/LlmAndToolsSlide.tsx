@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { ContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ChatDisplay, SystemPromptBox } from "@benjaminpetry/ai-slides-widgets";
 import "./LlmAndToolsSlide.scss";
@@ -12,13 +12,15 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 const SYSTEM_PROMPT =
   "Tools:\n- getCustomerSales(Customer, Timespan): Returns revenue for a customer";
 
 export function LlmAndToolsSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={4}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={4} settings={slideSettings}>
       <ContentLayout heading="Large Language Models and Tools">
         <div className="si-llm-tools">
           <SystemPromptBox className="si-llm-tools__system-prompt" text={SYSTEM_PROMPT} />

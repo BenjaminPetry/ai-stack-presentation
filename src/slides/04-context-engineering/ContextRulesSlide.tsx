@@ -1,4 +1,4 @@
-import { Slide, type SlideIntent } from "@benjaminpetry/ai-slides-core";
+import { Slide, type SlideIntent, type SlideSettings } from "@benjaminpetry/ai-slides-core";
 import { BrandBox, ImageContentLayout } from "@benjaminpetry/ai-slides-template-netlight";
 import { ProblemStatement } from "../../components/ProblemStatement";
 import contextRulesPhoto from "../../assets/context-rules-photo.png";
@@ -12,10 +12,12 @@ export const slideIntent: SlideIntent = {
   type: "content",
 };
 
+export const slideSettings: SlideSettings = {};
+
 
 export function ContextRulesSlide() {
   return (
-    <Slide intentId={slideIntent.id} notes={slideIntent.notes} totalSteps={4}>
+    <Slide intentId={slideIntent.id} intent={slideIntent} notes={slideIntent.notes} totalSteps={4} settings={slideSettings}>
       <ImageContentLayout
         heading="Rules"
         headingAction={
